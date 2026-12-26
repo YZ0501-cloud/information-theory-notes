@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>循环码生成与检错在线实验</title>
+  <link rel="stylesheet" href="../shared/demo.css">
+</head>
+<body>
+  <main>
+    <h1>循环码：系统编码与检错</h1>
+    <form id="controls">
+      <label for="message">信息位（0/1 比特串，左高右低）
+        <input id="message" type="text" value="1011" spellcheck="false"
+          inputmode="numeric" autocomplete="off">
+      </label>
+      <label for="generator">生成多项式 g(x) 系数（左高右低）
+        <input id="generator" type="text" value="1011" spellcheck="false"
+          inputmode="numeric" autocomplete="off">
+      </label>
+      <button class="primary" type="submit">生成码字</button>
+    </form>
+    <div class="row">
+      <span class="hint">预设：</span>
+      <button type="button" data-message="1011" data-generator="1011">g = x³+x+1 (7,4)</button>
+      <button type="button" data-message="10101"
+        data-generator="10100110111">例 8.2 (15,5)</button>
+    </div>
+    <p id="error" class="error" role="alert"></p>
+    <div class="metrics">
+      <div class="metric"><span>信息位长度 k</span><b id="k">–</b></div>
+      <div class="metric"><span>校验位长度 r</span><b id="r">–</b></div>
+      <div class="metric"><span>码长 n = k + r</span><b id="n">–</b></div>
+    </div>
+    <table>
+      <tbody>
+        <tr>
+          <th style="width: 28%">发送码字</th>
+          <td><div id="codeword" class="bits" aria-label="发送码字"></div></td>
+        </tr>
+        <tr>
+          <th>接收码字（点击翻转）</th>
+          <td><div id="received" class="bits" aria-label="接收码字"></div></td>
+        </tr>
+        <tr>
+          <th>余式（伴随式）</th>
+          <td><code id="remainder">–</code></td>
+        </tr>
+        <tr>
+          <th>检错结果</th>
+          <td id="verdict">–</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="hint">系统编码：把信息位后补 r 个 0，对 g(x) 做模 2 除法取余式，再用余式替换这 r 个 0；接收端用同一余式运算检错，余式为 0 表示未检出错误。</p>
+  </main>
+  <script type="module" src="demo.mjs"></script>
+</body>
+</html>

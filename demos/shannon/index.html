@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>香农公式：信道容量计算</title>
+  <link rel="stylesheet" href="../shared/demo.css">
+</head>
+<body>
+  <main>
+    <h1>香农公式：信道容量计算</h1>
+    <form id="controls">
+      <label for="bw">带宽 B（kHz）
+        <input id="bw" type="number" min="0.001" step="0.1" value="1000">
+      </label>
+      <label for="snr">信噪比 SNR（dB）
+        <input id="snr" type="number" min="-30" max="80" step="0.5" value="10">
+      </label>
+      <button class="primary" type="submit">计算</button>
+    </form>
+    <p id="error" class="error" role="alert"></p>
+    <div class="metrics">
+      <div class="metric"><span>带宽 B</span><b id="bw-out">–</b></div>
+      <div class="metric"><span>线性信噪比 S/N</span><b id="snr-out">–</b></div>
+      <div class="metric"><span>信道容量 C</span><b id="capacity">–</b></div>
+      <div class="metric"><span>频谱效率 η</span><b id="efficiency">–</b></div>
+    </div>
+    <p id="summary" class="hint"></p>
+    <div class="plot"><canvas id="chart" role="img"
+      aria-label="频谱效率随信噪比变化的曲线"></canvas></div>
+    <p class="hint">公式：C = B log₂(1 + S/N)，η = log₂(1 + S/N)；SNR(dB) = 10 log₁₀(S/N)。</p>
+  </main>
+  <script src="../../vendor/chartjs/chart.umd.js"></script>
+  <script type="module" src="demo.mjs"></script>
+</body>
+</html>

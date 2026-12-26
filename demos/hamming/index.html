@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>汉明码 (7,4) 编码与纠错在线实验</title>
+  <link rel="stylesheet" href="../shared/demo.css">
+</head>
+<body>
+  <main>
+    <h1>汉明码 (7,4)：编码与一位纠错</h1>
+    <p class="hint">点击信息位切换 0/1；点击“接收码字”中的任一位可翻转它，模拟传输中的一位错误。</p>
+    <div class="row">
+      <div>
+        <div class="hint">信息位（点击切换）</div>
+        <div id="data-bits" class="bits"></div>
+      </div>
+      <button id="random-error" type="button">随机注入一位错误</button>
+      <button id="clear-error" type="button">清除错误</button>
+    </div>
+    <table>
+      <tbody>
+        <tr>
+          <th style="width: 28%">发送码字</th>
+          <td><div id="codeword" class="bits" aria-label="发送码字"></div></td>
+        </tr>
+        <tr>
+          <th>接收码字（点击翻转）</th>
+          <td><div id="received" class="bits" aria-label="接收码字"></div></td>
+        </tr>
+        <tr>
+          <th>纠正后码字</th>
+          <td><div id="corrected" class="bits" aria-label="纠正后码字"></div></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="metrics">
+      <div class="metric"><span>伴随式 s₄s₂s₁</span><b id="syndrome">–</b></div>
+      <div class="metric"><span>错误位置 J</span><b id="error-pos">–</b></div>
+      <div class="metric"><span>译码信息位</span><b id="decoded">–</b></div>
+    </div>
+    <p id="verdict" class="hint" role="status" aria-live="polite"></p>
+    <p class="hint">码字从左到右为第 1 位到第 7 位：奇偶校验位在 1、2、4 位，信息位在 3、5、6、7 位。</p>
+  </main>
+  <script type="module" src="demo.mjs"></script>
+</body>
+</html>

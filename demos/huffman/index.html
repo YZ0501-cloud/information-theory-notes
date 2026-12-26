@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>霍夫曼编码在线实验</title>
+  <link rel="stylesheet" href="../shared/demo.css">
+</head>
+<body>
+  <main>
+    <h1>霍夫曼编码：码长、平均码长与效率</h1>
+    <div class="row">
+      <span class="hint">预设：</span>
+      <button type="button" data-probs="0.25, 0.25, 0.25, 0.25">等概 4 符号</button>
+      <button type="button" data-probs="0.5, 0.25, 0.0625, 0.0625, 0.0625, 0.0625">例 5.3（6 符号）</button>
+      <button type="button" data-probs="0.20, 0.19, 0.18, 0.17, 0.15, 0.10, 0.01">例 5.15（7 符号）</button>
+    </div>
+    <form id="controls">
+      <label class="grow" for="probs">各符号概率（用逗号或空格分隔，概率之和须为 1）
+        <textarea id="probs" spellcheck="false">0.4, 0.2, 0.2, 0.1, 0.1</textarea>
+      </label>
+      <button class="primary" type="submit">计算霍夫曼编码</button>
+    </form>
+    <p id="error" class="error" role="alert"></p>
+    <div class="metrics">
+      <div class="metric"><span>信源熵 H(X)</span><b id="entropy">–</b></div>
+      <div class="metric"><span>平均码长 L</span><b id="avg-length">–</b></div>
+      <div class="metric"><span>编码效率 η = H/L</span><b id="efficiency">–</b></div>
+      <div class="metric"><span>冗余度 1 − η</span><b id="redundancy">–</b></div>
+    </div>
+    <table>
+      <thead>
+        <tr><th>符号</th><th>概率</th><th>霍夫曼码字</th><th>码长</th></tr>
+      </thead>
+      <tbody id="codes"></tbody>
+    </table>
+    <p class="hint">左分支记 0、右分支记 1；概率相同时按符号出现顺序稳定合并。改变概率后观察码长与平均码长的变化。</p>
+  </main>
+  <script type="module" src="demo.mjs"></script>
+</body>
+</html>
