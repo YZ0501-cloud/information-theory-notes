@@ -1,0 +1,19 @@
+:root { font-family: system-ui, sans-serif; color: #182229; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; }
+main { max-width: 880px; margin: auto; padding: 20px; }
+h1 { font-size: 22px; margin: 0 0 20px; }
+form { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+input { width: 112px; padding: 9px; border: 1px solid #88949a; }
+button { min-height: 40px; padding: 8px 12px; cursor: pointer; }
+button:disabled { cursor: default; opacity: 0.55; }
+button, input { border-radius: 4px; font: inherit; }
+a { color: #006b60; }
+#status { min-height: 24px; overflow-wrap: anywhere; }
+output { display: block; font-size: 20px; min-height: 32px; }
+.plot { height: 290px; margin-top: 16px; }
+@media (max-width: 480px) {
+  main { padding: 12px; }
+  label { width: 100%; }
+  .plot { height: 250px; }
+}

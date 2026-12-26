@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>二元熵在线实验</title>
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <main>
+    <h1>二元熵在线实验</h1>
+    <form id="controls">
+      <label for="p">概率 p（0 至 1）</label>
+      <input id="p" type="number" min="0" max="1"
+             step="any" value="0.1" required>
+      <button id="run" type="submit">运行 Python</button>
+      <button id="stop" type="button" disabled>停止</button>
+      <button id="csv" type="button" disabled>下载曲线 CSV</button>
+    </form>
+    <p id="status" role="status" aria-live="polite">等待运行</p>
+    <output id="result" aria-live="polite"></output>
+    <div class="plot"><canvas id="chart" aria-label="二元熵曲线"
+      role="img"></canvas></div>
+    <p><a href="entropy.py" target="_blank" rel="noopener">查看 Python 源码</a></p>
+    <p><a href="../../assets/results/binary-entropy.png"
+      target="_blank" rel="noopener">查看预先计算的结果图</a></p>
+  </main>
+  <script src="../../vendor/chartjs/chart.umd.js"></script>
+  <script type="module" src="demo.mjs"></script>
+</body>
+</html>
