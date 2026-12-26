@@ -1,0 +1,1577 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Learning notes, code and interactive experiments">
+      
+      
+        <meta name="author" content="杨泽">
+      
+      
+      
+        <link rel="prev" href="../ch07-linear-block-codes/">
+      
+      
+        <link rel="next" href="../../assignments/assignment-01/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>第8章 循环码基础 - 我的信息论与编码学习笔记</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#8" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../.." title="我的信息论与编码学习笔记" class="md-header__button md-logo" aria-label="我的信息论与编码学习笔记" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            我的信息论与编码学习笔记
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              第8章 循环码基础
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo"  aria-label="切换至深色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换至深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="indigo"  aria-label="切换至浅色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换至浅色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="我的信息论与编码学习笔记" class="md-nav__button md-logo" aria-label="我的信息论与编码学习笔记" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    我的信息论与编码学习笔记
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    信息论基础
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    信息论基础
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../information-theory/ch01-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第1章 绪论
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../information-theory/ch02-discrete-source/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第2章 离散信源
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../information-theory/ch03-discrete-channel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第3章 离散信道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../information-theory/ch04-waveform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第4章 波形信源与波形信道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../information-theory/binary-entropy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    专题：二元熵
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    信源与信道编码
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    信源与信道编码
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch05-source-coding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第5章 信源压缩编码基础
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch06-channel-coding-basics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第6章 信道编码基本原理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch07-linear-block-codes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第7章 线性分组码
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第8章 循环码基础
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第8章 循环码基础
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#81" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 基本概念
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.1 基本概念">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#811" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1.1 循环码的定义
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#812" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1.2 循环码的多项式描述
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#813" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1.3 生成多项式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#814" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1.4 循环码的生成矩阵和一致校验矩阵
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#82" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 循环码的编码
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.2 循环码的编码">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#821" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2.1 多项式除法运算电路
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#822" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2.2 循环码编码器
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#83" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3 循环码的一般译码方法
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.3 循环码的一般译码方法">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#831" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3.1 伴随式计算和错误检测
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#832" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3.2 伴随式计算电路性质及一般译码器
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#84" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4 循环汉明码及其派生码
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.4 循环汉明码及其派生码">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#841" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4.1 循环汉明码
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#842" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4.2 缩短循环码
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#843" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4.3 删信循环码（删余循环码）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#85-bch-rs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.5 BCH 码及 RS 码
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.5 BCH 码及 RS 码">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#851-bch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.5.1 BCH 码
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#852-rs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.5.2 RS 码
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        相关小知识——汉明生平
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章小结
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        习题与思考
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    编程作业
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    编程作业
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../assignments/assignment-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    作业 01
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    在线实验
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    在线实验
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../experiments/entropy-demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    二元熵计算
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#81" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 基本概念
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.1 基本概念">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#811" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1.1 循环码的定义
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#812" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1.2 循环码的多项式描述
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#813" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1.3 生成多项式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#814" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1.4 循环码的生成矩阵和一致校验矩阵
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#82" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 循环码的编码
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.2 循环码的编码">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#821" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2.1 多项式除法运算电路
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#822" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2.2 循环码编码器
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#83" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3 循环码的一般译码方法
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.3 循环码的一般译码方法">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#831" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3.1 伴随式计算和错误检测
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#832" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3.2 伴随式计算电路性质及一般译码器
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#84" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4 循环汉明码及其派生码
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.4 循环汉明码及其派生码">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#841" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4.1 循环汉明码
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#842" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4.2 缩短循环码
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#843" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4.3 删信循环码（删余循环码）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#85-bch-rs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.5 BCH 码及 RS 码
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.5 BCH 码及 RS 码">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#851-bch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.5.1 BCH 码
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#852-rs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.5.2 RS 码
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        相关小知识——汉明生平
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本章小结
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        习题与思考
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="8">第8章 循环码基础</h1>
+<blockquote>
+<p>参考教材：雷菁 主编，唐朝京 主审，《信息论与编码基础》（第3版），电子工业出版社。</p>
+</blockquote>
+<h2 id="81">8.1 基本概念</h2>
+<h3 id="811">8.1.1 循环码的定义</h3>
+<p>一个 <span class="arithmatex">\((n,k)\)</span> 线性分组码中，若任一码字的循环移位仍是该码的码字，则称其为<strong>循环码</strong>。即若 <span class="arithmatex">\(c=(c_{n-1},c_{n-2},\dots,c_0)\)</span> 是码字，则 <span class="arithmatex">\((c_{n-2},\dots,c_0,c_{n-1})\)</span> 也是码字。</p>
+<h3 id="812">8.1.2 循环码的多项式描述</h3>
+<p>将码字表示为多项式</p>
+<div class="arithmatex">\[
+c(x)=c_{n-1}x^{n-1}+c_{n-2}x^{n-2}+\cdots+c_0,
+\]</div>
+<p>系数取自 <span class="arithmatex">\(\mathrm{GF}(2)\)</span>（或 <span class="arithmatex">\(\mathrm{GF}(q)\)</span>）。循环移位对应多项式乘以 <span class="arithmatex">\(x\)</span> 后模 <span class="arithmatex">\(x^n-1\)</span>（或 <span class="arithmatex">\(x^n+1\)</span>，在 <span class="arithmatex">\(\mathrm{GF}(2)\)</span> 上 <span class="arithmatex">\(x^n-1=x^n+1\)</span>）：</p>
+<div class="arithmatex">\[
+x\cdot c(x)\equiv \text{循环移位后的码字}\pmod{x^n-1}.
+\]</div>
+<h3 id="813">8.1.3 生成多项式</h3>
+<p>循环码中存在唯一的首一多项式 <span class="arithmatex">\(g(x)\)</span>（次数 <span class="arithmatex">\(n-k\)</span>），满足：</p>
+<ul>
+<li><span class="arithmatex">\(g(x)\)</span> 是 <span class="arithmatex">\(x^n-1\)</span> 的因子；</li>
+<li>码字集合正是 <span class="arithmatex">\(g(x)\)</span> 的所有倍式（次数小于 <span class="arithmatex">\(n\)</span>）。</li>
+</ul>
+<p><span class="arithmatex">\(g(x)\)</span> 称为<strong>生成多项式</strong>。令</p>
+<div class="arithmatex">\[
+h(x)=\frac{x^n-1}{g(x)},
+\]</div>
+<p>称为<strong>校验多项式</strong>，次数为 <span class="arithmatex">\(k\)</span>。由信息多项式 <span class="arithmatex">\(m(x)\)</span>（次数小于 <span class="arithmatex">\(k\)</span>），码字为</p>
+<div class="arithmatex">\[
+c(x)=m(x)g(x).
+\]</div>
+<p><strong>例</strong>：<span class="arithmatex">\((7,4)\)</span> 循环 Hamming 码的生成多项式为 <span class="arithmatex">\(g(x)=x^3+x+1\)</span>（也是 <span class="arithmatex">\(x^7-1\)</span> 的因子）。</p>
+<h3 id="814">8.1.4 循环码的生成矩阵和一致校验矩阵</h3>
+<p>由 <span class="arithmatex">\(g(x)\)</span> 的移位可构造生成矩阵：</p>
+<div class="arithmatex">\[
+G=\begin{bmatrix}
+g(x)\\
+xg(x)\\
+\vdots\\
+x^{k-1}g(x)
+\end{bmatrix},
+\]</div>
+<p>对应 <span class="arithmatex">\(k\times n\)</span> 矩阵。<span class="arithmatex">\(h(x)\)</span> 的系数反序（互反多项式）构成一致校验矩阵 <span class="arithmatex">\(H\)</span>，满足 <span class="arithmatex">\(GH^T=0\)</span>。</p>
+<p><strong>系统码</strong>：将信息多项式 <span class="arithmatex">\(m(x)\)</span> 乘以 <span class="arithmatex">\(x^{n-k}\)</span> 后除以 $g(x) $ 得余式 <span class="arithmatex">\(r(x)\)</span>，码字为</p>
+<div class="arithmatex">\[
+c(x)=x^{n-k}m(x)+r(x),
+\]</div>
+<p>其中 <span class="arithmatex">\(r(x)\)</span> 为校验位对应的多项式，次数小于 <span class="arithmatex">\(n-k\)</span>。</p>
+<h2 id="82">8.2 循环码的编码</h2>
+<h3 id="821">8.2.1 多项式除法运算电路</h3>
+<p>用线性反馈移位寄存器（LFSR）实现多项式除以 <span class="arithmatex">\(g(x)\)</span> 的运算：寄存器级数等于 <span class="arithmatex">\(g(x)\)</span> 的次数 <span class="arithmatex">\(n-k\)</span>，按 <span class="arithmatex">\(g(x)\)</span> 的系数设置反馈抽头，输入移位 <span class="arithmatex">\(n-k\)</span> 次后寄存器中即为余式。电路结构简单、适合高速硬件实现。</p>
+<h3 id="822">8.2.2 循环码编码器</h3>
+<p>系统循环码编码步骤如下：</p>
+<ol>
+<li>把 <span class="arithmatex">\(k\)</span> 位信息位作为 <span class="arithmatex">\(m(x)\)</span> 的系数；</li>
+<li>计算 <span class="arithmatex">\(x^{n-k}m(x)\bmod g(x)\)</span>，得到余式 <span class="arithmatex">\(r(x)\)</span>；</li>
+<li>输出码字 <span class="arithmatex">\(c(x)=x^{n-k}m(x)+r(x)\)</span>（信息位后接 <span class="arithmatex">\(n-k\)</span> 位校验位）。</li>
+</ol>
+<p>编码器可由上述除法电路加输出切换电路实现。非系统码编码可直接将 <span class="arithmatex">\(m(x)\)</span> 与 <span class="arithmatex">\(g(x)\)</span> 相乘。</p>
+<h2 id="83">8.3 循环码的一般译码方法</h2>
+<h3 id="831">8.3.1 伴随式计算和错误检测</h3>
+<p>设接收多项式 <span class="arithmatex">\(r(x)=c(x)+e(x)\)</span>，其中 <span class="arithmatex">\(e(x)\)</span> 为错误图样。计算<strong>伴随式</strong></p>
+<div class="arithmatex">\[
+s(x)=r(x)\bmod g(x).
+\]</div>
+<p>若 <span class="arithmatex">\(s(x)=0\)</span>，则未检测到错误（可能无错或错误恰为码字）；若 <span class="arithmatex">\(s(x)\ne0\)</span>，则检测到错误。由于 <span class="arithmatex">\(c(x)\)</span> 是 <span class="arithmatex">\(g(x)\)</span> 的倍式，故 <span class="arithmatex">\(s(x)=e(x)\bmod g(x)\)</span>，只与错误图样有关。</p>
+<h3 id="832">8.3.2 伴随式计算电路性质及一般译码器</h3>
+<p>伴随式可用除法电路（LFSR）计算。一般译码流程：计算伴随式 → 由伴随式识别错误图样 → 将错误图样与接收多项式相加得到纠错后的码字。经典实现包括 Meggitt 译码器（利用循环移位和错误图样检测逻辑）、以及基于伴随式的查表译码；对于 BCH/RS 码还可用 Berlekamp-Massey 算法求错误位置多项式、Chien 搜索求错误位置。</p>
+<h2 id="84">8.4 循环汉明码及其派生码</h2>
+<h3 id="841">8.4.1 循环汉明码</h3>
+<p>当生成多项式 <span class="arithmatex">\(g(x)\)</span> 为 <span class="arithmatex">\(r\)</span> 次本原多项式时，得到参数为</p>
+<div class="arithmatex">\[
+(n,k)=(2^r-1,\ 2^r-1-r)
+\]</div>
+<p>的<strong>循环 Hamming 码</strong>，最小距离 3，可纠正 1 位错误。<span class="arithmatex">\((7,4)\)</span> 循环 Hamming 码取 <span class="arithmatex">\(g(x)=x^3+x+1\)</span> 或 <span class="arithmatex">\(x^3+x^2+1\)</span>。</p>
+<h3 id="842">8.4.2 缩短循环码</h3>
+<p>把循环码中某些信息位固定为 0，删去这些位置后得到 <strong>缩短循环码</strong> <span class="arithmatex">\((n-s,k-s)\)</span>。缩短不改变最小距离，可方便地适应实际所需的码长/码率（如某些存储与通信标准中的 <span class="arithmatex">\((48,36)\)</span> 等码）。</p>
+<h3 id="843">8.4.3 删信循环码（删余循环码）</h3>
+<p>通过删除循环码中的某些校验位（删余，puncturing）得到更短码长的码。删除校验位会降低冗余、提高码率，同时可能使最小距离减小、纠错能力下降；实际系统中常与重传、交织或级联结合使用，以在码率与可靠性之间取得折中。</p>
+<h2 id="85-bch-rs">8.5 BCH 码及 RS 码</h2>
+<h3 id="851-bch">8.5.1 BCH 码</h3>
+<p>二元 BCH 码是一类循环码：取 <span class="arithmatex">\(n=2^m-1\)</span>，若 <span class="arithmatex">\(g(x)\)</span> 的根包含 <span class="arithmatex">\(\alpha,\alpha^2,\dots,\alpha^{2t}\)</span>（<span class="arithmatex">\(\alpha\)</span> 为 <span class="arithmatex">\(\mathrm{GF}(2^m)\)</span> 中的本原元），则码的最小距离至少为 <span class="arithmatex">\(2t+1\)</span>，可纠正 <span class="arithmatex">\(t\)</span> 个错误。BCH 码参数设计灵活、纠错能力强，译码可用伴随式计算、Berlekamp-Massey 算法和钱搜索（Chien search）完成。</p>
+<h3 id="852-rs">8.5.2 RS 码</h3>
+<p>Reed-Solomon（RS）码是定义在 <span class="arithmatex">\(\mathrm{GF}(q)\)</span>（<span class="arithmatex">\(q&gt;2\)</span>）上的 BCH 码，码长 <span class="arithmatex">\(n=q-1\)</span>（或缩短），最小距离为 <span class="arithmatex">\(d=n-k+1\)</span>，是达到 Singleton 界的 <strong>MDS 码</strong>。RS 码以符号为单位纠错，特别适合纠正突发错误，广泛应用于光盘（CD/DVD/蓝光）、二维码、数据存储、深空通信和数字电视等领域，实际中常与交织技术结合。</p>
+<h2 id="_1">相关小知识——汉明生平</h2>
+<p>理查德·卫斯理·汉明（Richard Wesley Hamming，1915—1998）是美国数学家、计算机科学家。他在贝尔实验室工作期间发明了汉明码（1950 年发表），提出汉明距离、汉明窗、汉明数等概念，并撰写了《Numerical Methods for Scientists and Engineers》等著作；他还以“Hamming 问题”等著名演讲启发计算机科学家思考研究的真正重要性。</p>
+<h2 id="_2">本章小结</h2>
+<ul>
+<li>循环码对循环移位封闭，可用多项式描述，生成多项式 <span class="arithmatex">\(g(x)\)</span> 整除 <span class="arithmatex">\(x^n-1\)</span>，校验多项式 <span class="arithmatex">\(h(x)=(x^n-1)/g(x)\)</span>。</li>
+<li>系统循环码编码通过 <span class="arithmatex">\(x^{n-k}m(x)\bmod g(x)\)</span> 求校验位，可用 LFSR 除法电路实现。</li>
+<li>伴随式译码利用 <span class="arithmatex">\(r(x)\bmod g(x)\)</span> 检测和纠正错误。</li>
+<li>通过缩短、删余等派生方式可调整码长和码率；BCH 码和 RS 码是实际系统中重要的循环码族。</li>
+</ul>
+<h2 id="_3">习题与思考</h2>
+<ol>
+<li>判断 <span class="arithmatex">\(g(x)=x^3+x+1\)</span> 是否能生成 <span class="arithmatex">\((7,4)\)</span> 循环码，并列出它生成的部分码字。</li>
+<li>求信息多项式 <span class="arithmatex">\(m(x)=x^2+1\)</span> 对应的系统循环码码字（<span class="arithmatex">\(g(x)=x^3+x+1\)</span>，<span class="arithmatex">\(n=7\)</span>）。</li>
+<li>说明 BCH 码与 RS 码的主要区别，以及 RS 码适合纠正突发错误的原因。</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="../../vendor/mathjax/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
