@@ -904,6 +904,45 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        参考答案
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="参考答案">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#82_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#86_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.6
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1195,6 +1234,45 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        参考答案
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="参考答案">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#82_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#86_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.6
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1226,6 +1304,87 @@
 <li>此码的标准型的生成矩阵和一致校验矩阵。</li>
 <li>讨论其纠错能力。</li>
 </ol>
+<h2 id="_1">参考答案</h2>
+<h3 id="82_1">8.2</h3>
+<p>记</p>
+<div class="arithmatex">\[
+g(x)=x^{10}+x^8+x^5+x^4+x^2+x+1.
+\]</div>
+<p>在二元域 <span class="arithmatex">\(\mathrm{GF}(2)\)</span> 上作多项式除法可得</p>
+<div class="arithmatex">\[
+x^{15}+1=(x^{10}+x^8+x^5+x^4+x^2+x+1)(x^5+x^3+x+1),
+\]</div>
+<p>即 <span class="arithmatex">\(g(x)\mid (x^{15}+1)\)</span>。又 <span class="arithmatex">\(\deg g(x)=10=15-5\)</span>，且 <span class="arithmatex">\(g(0)=1\ne0\)</span>，首项系数为 1，所以 <span class="arithmatex">\(g(x)\)</span> 是 <span class="arithmatex">\((15,5)\)</span> 循环码的生成多项式。</p>
+<p>对信息多项式 <span class="arithmatex">\(M(x)=x^4+x+1\)</span>，系统码要求先计算 <span class="arithmatex">\(x^{n-k}M(x)=x^{10}M(x)\)</span>：</p>
+<div class="arithmatex">\[
+x^{10}M(x)=x^{14}+x^{11}+x^{10}.
+\]</div>
+<p>用 <span class="arithmatex">\(g(x)\)</span> 除它：</p>
+<div class="arithmatex">\[
+x^{10}M(x)=g(x)(x^4+x^2+x)+(x^8+x^7+x^6+x).
+\]</div>
+<p>取余式 <span class="arithmatex">\(r(x)=x^8+x^7+x^6+x\)</span>，得到系统码多项式</p>
+<div class="arithmatex">\[
+\begin{aligned}
+C(x)&amp;=x^{10}M(x)+r(x)\\
+&amp;=x^{14}+x^{11}+x^{10}+x^8+x^7+x^6+x.
+\end{aligned}
+\]</div>
+<p>按 <span class="arithmatex">\(x^{14},x^{13},\ldots,x^0\)</span> 的顺序排列，码字为</p>
+<div class="arithmatex">\[
+100110111000010.
+\]</div>
+<h3 id="86_1">8.6</h3>
+<p>已知 <span class="arithmatex">\(n=15\)</span>，<span class="arithmatex">\(k=11\)</span>，<span class="arithmatex">\(n-k=4\)</span>，<span class="arithmatex">\(g(x)=x^4+x+1\)</span>。</p>
+<ol>
+<li><strong>一致校验多项式</strong></li>
+</ol>
+<p>$$
+   h(x)=\frac{x^{15}+1}{g(x)}=x^{11}+x^8+x^7+x^5+x^3+x^2+x+1.
+   $$</p>
+<ol>
+<li><strong>对偶码的生成多项式</strong></li>
+</ol>
+<p>对偶码是循环码，其生成多项式为 <span class="arithmatex">\(h(x)\)</span> 的互反多项式</p>
+<p>$$
+   \begin{aligned}
+   g^*(x)&amp;=x^{11}h(x^{-1})\
+   &amp;=x^{11}+x^{10}+x^9+x^8+x^6+x^4+x^3+1.
+   \end{aligned}
+   $$</p>
+<ol>
+<li><strong>标准型的生成矩阵和一致校验矩阵</strong></li>
+</ol>
+<p>取码字向量按 <span class="arithmatex">\((c_{14},c_{13},\ldots,c_0)\)</span> 排列、信息位按 <span class="arithmatex">\((m_{10},\ldots,m_0)\)</span> 排列。对每个信息单位向量作系统编码，得到标准型生成矩阵 <span class="arithmatex">\(G=[I_{11}\mid P]\)</span>：</p>
+<p>$$
+   G=\begin{bmatrix}
+   1&amp;0&amp;0&amp;0&amp;0&amp;0&amp;0&amp;0&amp;0&amp;0&amp;0&amp;1&amp;0&amp;0&amp;1\
+   0&amp;1&amp;0&amp;0&amp;0&amp;0&amp;0&amp;0&amp;0&amp;0&amp;0&amp;1&amp;1&amp;0&amp;1\
+   0&amp;0&amp;1&amp;0&amp;0&amp;0&amp;0&amp;0&amp;0&amp;0&amp;0&amp;1&amp;1&amp;1&amp;1\
+   0&amp;0&amp;0&amp;1&amp;0&amp;0&amp;0&amp;0&amp;0&amp;0&amp;0&amp;1&amp;1&amp;1&amp;0\
+   0&amp;0&amp;0&amp;0&amp;1&amp;0&amp;0&amp;0&amp;0&amp;0&amp;0&amp;0&amp;1&amp;1&amp;1\
+   0&amp;0&amp;0&amp;0&amp;0&amp;1&amp;0&amp;0&amp;0&amp;0&amp;0&amp;1&amp;0&amp;1&amp;0\
+   0&amp;0&amp;0&amp;0&amp;0&amp;0&amp;1&amp;0&amp;0&amp;0&amp;0&amp;0&amp;1&amp;0&amp;1\
+   0&amp;0&amp;0&amp;0&amp;0&amp;0&amp;0&amp;1&amp;0&amp;0&amp;0&amp;1&amp;0&amp;1&amp;1\
+   0&amp;0&amp;0&amp;0&amp;0&amp;0&amp;0&amp;0&amp;1&amp;0&amp;0&amp;1&amp;1&amp;0&amp;0\
+   0&amp;0&amp;0&amp;0&amp;0&amp;0&amp;0&amp;0&amp;0&amp;1&amp;0&amp;0&amp;1&amp;1&amp;0\
+   0&amp;0&amp;0&amp;0&amp;0&amp;0&amp;0&amp;0&amp;0&amp;0&amp;1&amp;0&amp;0&amp;1&amp;1
+   \end{bmatrix}.
+   $$</p>
+<p>一致校验矩阵为标准型 <span class="arithmatex">\(H=[P^T\mid I_4]\)</span>：</p>
+<p>$$
+   H=\begin{bmatrix}
+   1&amp;1&amp;1&amp;1&amp;0&amp;1&amp;0&amp;1&amp;1&amp;0&amp;0&amp;1&amp;0&amp;0&amp;0\
+   0&amp;1&amp;1&amp;1&amp;1&amp;0&amp;1&amp;0&amp;1&amp;1&amp;0&amp;0&amp;1&amp;0&amp;0\
+   0&amp;0&amp;1&amp;1&amp;1&amp;1&amp;0&amp;1&amp;0&amp;1&amp;1&amp;0&amp;0&amp;1&amp;0\
+   1&amp;1&amp;1&amp;0&amp;1&amp;0&amp;1&amp;1&amp;0&amp;0&amp;1&amp;0&amp;0&amp;0&amp;1
+   \end{bmatrix}.
+   $$</p>
+<p>满足 <span class="arithmatex">\(GH^T=0\)</span>。</p>
+<ol>
+<li><strong>纠错能力</strong></li>
+</ol>
+<p><span class="arithmatex">\(H\)</span> 的 15 列是全部 15 个非零的四维二进制列向量，互不相同，故不存在重量为 1 或 2 的码字；而 <span class="arithmatex">\(g(x)=x^4+x+1\)</span> 本身是重量为 3 的码字，所以 <span class="arithmatex">\(d_{\min}=3\)</span>。因此该码能纠正 <span class="arithmatex">\(t=\lfloor(3-1)/2\rfloor=1\)</span> 位错误，同时可检测 2 位错误；它是一个 <span class="arithmatex">\((15,11)\)</span> 汉明码（完备码）。其校验子共有 <span class="arithmatex">\(2^4=16\)</span> 种，正好对应 1 种无错情况和 15 种单比特错误位置。</p>
 <p><a href="../../coding-theory/ch08-cyclic-codes/">返回第8章笔记</a></p>
 
 

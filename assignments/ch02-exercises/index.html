@@ -747,6 +747,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        参考答案
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="参考答案">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#29_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.9
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1217,6 +1267,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        参考答案
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="参考答案">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#29_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.9
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1281,6 +1381,38 @@
 </tr>
 </tbody>
 </table>
+<h2 id="_1">参考答案</h2>
+<h3 id="21_1">2.1</h3>
+<p>同时掷两枚骰子共有 <span class="arithmatex">\(6\times 6=36\)</span> 个等可能结果。</p>
+<ol>
+<li>“3 和 5 同时发生”包含 <span class="arithmatex">\((3,5)\)</span>、<span class="arithmatex">\((5,3)\)</span> 两种结果，概率为
+   $<span class="arithmatex">\(p=\frac{2}{36}=\frac{1}{18},\)</span>$
+   自信息量为 <span class="arithmatex">\(I=-\log_2\frac{1}{18}=\log_2 18\approx 4.170\)</span> bit。</li>
+<li>“两个 1 同时发生”只有 <span class="arithmatex">\((1,1)\)</span> 一种结果：
+   $<span class="arithmatex">\(I=-\log_2\frac{1}{36}=\log_2 36\approx 5.170\ \text{bit}.\)</span>$</li>
+<li>“两个点数中至少有一个是 1”共有 <span class="arithmatex">\(36-5\times 5=11\)</span> 种结果，概率为
+   $<span class="arithmatex">\(p=\frac{11}{36},\)</span>$
+   自信息量为 <span class="arithmatex">\(I=-\log_2\frac{11}{36}=\log_2\frac{36}{11}\approx 1.710\)</span> bit。</li>
+</ol>
+<h3 id="22_1">2.2</h3>
+<p>设 <span class="arithmatex">\(A\)</span> 表示“女孩是大学生”，<span class="arithmatex">\(B\)</span> 表示“女孩身高 1.6 米以上”。由题意</p>
+<div class="arithmatex">\[
+P(A)=0.25,\qquad P(B|A)=0.75,\qquad P(B)=0.5.
+\]</div>
+<p>由贝叶斯公式，</p>
+<div class="arithmatex">\[
+P(A|B)=\frac{P(B|A)P(A)}{P(B)}
+=\frac{0.75\times 0.25}{0.5}=0.375.
+\]</div>
+<p>因此该消息包含的信息量为</p>
+<div class="arithmatex">\[
+I=-\log_2 P(A|B)=-\log_2 0.375=\log_2\frac{8}{3}\approx 1.415\ \text{bit}.
+\]</div>
+<h3 id="29_1">2.9</h3>
+<p>由离散信源熵的定义，</p>
+<div class="arithmatex">\[
+H(X)=-\sum_{i=0}^{9}p_i\log_2 p_i\approx 3.056\ \text{bit/符号}.
+\]</div>
 <p><a href="../../information-theory/ch02-discrete-source/">返回第2章笔记</a></p>
 
 

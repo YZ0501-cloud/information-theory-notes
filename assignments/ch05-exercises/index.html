@@ -831,6 +831,95 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        参考答案
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="参考答案">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#515_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.15
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.15">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#x" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        信源 X 的三种编码
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#y" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        信源 Y 的三种编码
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        三种编码方法的比较
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1217,6 +1306,95 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        参考答案
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="参考答案">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#515_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.15
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.15">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#x" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        信源 X 的三种编码
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#y" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        信源 Y 的三种编码
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        三种编码方法的比较
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1386,6 +1564,259 @@
 <li>分别用费诺编码方法编成二元唯一可译码，并计算编码效率。</li>
 <li>从 <span class="arithmatex">\(X\)</span>、<span class="arithmatex">\(Y\)</span> 两种不同信源来比较这三种编码方法的优缺点。</li>
 </ol>
+<h2 id="_1">参考答案</h2>
+<h3 id="51_1">5.1</h3>
+<p><strong>信源编码</strong>是对信源输出的符号序列按一定规则变换为码字序列（通常是二进制码），以去除信源中的统计冗余、提高传输或存储效率。按是否允许失真可分为无失真信源编码和限失真信源编码。</p>
+<p><strong>香农第一编码定理（无失真信源编码定理）</strong>指出：对于离散无记忆信源，其熵为 <span class="arithmatex">\(H(X)\)</span>，总可以构造一种无失真编码，使每个信源符号的平均码长 <span class="arithmatex">\(\bar L\)</span> 满足</p>
+<div class="arithmatex">\[
+H(X)\le \bar L &lt; H(X)+\varepsilon,
+\]</div>
+<p>其中 <span class="arithmatex">\(\varepsilon\)</span> 为任意小的正数（当对足够长的信源序列进行分组编码时）。其物理意义是：</p>
+<ul>
+<li>熵是信源所含信息的度量，也是无失真压缩的理论极限，平均每个信源符号至少需要 <span class="arithmatex">\(H(X)\)</span> 比特来描述；</li>
+<li>只要平均码长大于等于熵，就可以通过合适的编码使冗余任意小；</li>
+<li>任何无失真编码的平均码长都不可能低于信源熵；</li>
+<li>压缩效果取决于信源的概率分布（熵），而不是具体采用哪一种编码算法。</li>
+</ul>
+<h3 id="53_1">5.3</h3>
+<p>设六个消息的概率分别为 <span class="arithmatex">\(p(a_1)=1/2\)</span>，<span class="arithmatex">\(p(a_2)=1/4\)</span>，<span class="arithmatex">\(p(a_3)=\cdots=p(a_6)=1/16\)</span>。</p>
+<ol>
+<li>
+<p><strong>唯一可译性判断</strong></p>
+<ul>
+<li>码 A：所有码字等长为 3，唯一可译（且是前缀码）。</li>
+<li>码 B：不是前缀码（<span class="arithmatex">\(0\)</span> 是 <span class="arithmatex">\(01\)</span> 的前缀），但它是唯一可译码。因为每个码字都从 <span class="arithmatex">\(0\)</span> 开始、后面跟若干个 <span class="arithmatex">\(1\)</span>，解码时每个 <span class="arithmatex">\(0\)</span> 表示一个新码字的开始，其后连续的 <span class="arithmatex">\(1\)</span> 的个数唯一确定码字长度。</li>
+<li>码 C：前缀码，唯一可译。</li>
+<li>码 D：不是唯一可译码。例如
+  $<span class="arithmatex">\(a_2a_3=10\,110=10110=1011\,0=a_5a_1,\)</span>$
+  同一串有两种分解。</li>
+<li>码 E：前缀码，唯一可译。</li>
+<li>码 F：不是唯一可译码。例如
+  $<span class="arithmatex">\(a_1a_4=0\,110=0110=011\,0=a_6a_1.\)</span>$</li>
+</ul>
+<p>所以唯一可译码为 <strong>A、B、C、E</strong>。</p>
+</li>
+<li>
+<p><strong>平均码长</strong></p>
+<div class="arithmatex">\[
+\bar L=\sum_{i=1}^{6}p(a_i)l_i.
+\]</div>
+<ul>
+<li>码 A：<span class="arithmatex">\(l_i=3\)</span>，<span class="arithmatex">\(\bar L_A=3\)</span>。</li>
+<li>码 B：码长为 <span class="arithmatex">\(1,2,3,4,5,6\)</span>，
+  $<span class="arithmatex">\(\bar L_B=\frac12\cdot1+\frac14\cdot2+\frac1{16}(3+4+5+6)=\frac{34}{16}=2.125.\)</span>$</li>
+<li>码 C：码长为 <span class="arithmatex">\(1,2,3,4,5,6\)</span>，<span class="arithmatex">\(\bar L_C=2.125\)</span>。</li>
+<li>码 E：码长为 <span class="arithmatex">\(1,2,4,4,4,4\)</span>，
+  $<span class="arithmatex">\(\bar L_E=\frac12\cdot1+\frac14\cdot2+4\cdot\frac1{16}\cdot4=2.\)</span>$</li>
+</ul>
+<p>码 D、F 不是唯一可译码，不考虑其平均码长。</p>
+</li>
+</ol>
+<h3 id="515_1">5.15</h3>
+<p>两个信源的熵分别为</p>
+<div class="arithmatex">\[
+H(X)=-\sum_{i=1}^{7}P(x_i)\log_2 P(x_i)\approx 2.6087\ \text{bit/符号},
+\]</div>
+<div class="arithmatex">\[
+H(Y)=-\sum_{i=1}^{9}P(y_i)\log_2 P(y_i)\approx 2.3136\ \text{bit/符号}.
+\]</div>
+<h4 id="x">信源 X 的三种编码</h4>
+<table>
+<thead>
+<tr>
+<th>消息</th>
+<th><span class="arithmatex">\(P(x_i)\)</span></th>
+<th>霍夫曼码（码长）</th>
+<th>香农码（码长）</th>
+<th>费诺码（码长）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(x_1\)</span></td>
+<td>0.20</td>
+<td><code>01</code>（2）</td>
+<td><code>000</code>（3）</td>
+<td><code>00</code>（2）</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(x_2\)</span></td>
+<td>0.19</td>
+<td><code>00</code>（2）</td>
+<td><code>001</code>（3）</td>
+<td><code>010</code>（3）</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(x_3\)</span></td>
+<td>0.18</td>
+<td><code>111</code>（3）</td>
+<td><code>011</code>（3）</td>
+<td><code>011</code>（3）</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(x_4\)</span></td>
+<td>0.17</td>
+<td><code>110</code>（3）</td>
+<td><code>100</code>（3）</td>
+<td><code>10</code>（2）</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(x_5\)</span></td>
+<td>0.15</td>
+<td><code>101</code>（3）</td>
+<td><code>101</code>（3）</td>
+<td><code>110</code>（3）</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(x_6\)</span></td>
+<td>0.10</td>
+<td><code>1001</code>（4）</td>
+<td><code>1110</code>（4）</td>
+<td><code>1110</code>（4）</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(x_7\)</span></td>
+<td>0.01</td>
+<td><code>1000</code>（4）</td>
+<td><code>1111110</code>（7）</td>
+<td><code>1111</code>（4）</td>
+</tr>
+</tbody>
+</table>
+<p>其中霍夫曼编码的一种合并顺序为</p>
+<div class="arithmatex">\[
+0.01+0.10=0.11,\quad 0.11+0.15=0.26,\quad 0.17+0.18=0.35,
+$$
+$$
+0.19+0.20=0.39,\quad 0.26+0.35=0.61,\quad 0.39+0.61=1.
+\]</div>
+<p>平均码长与编码效率为</p>
+<div class="arithmatex">\[
+\bar L_{X,\text{Huffman}}=2.72,\qquad
+\eta_{X,\text{Huffman}}=\frac{H(X)}{\bar L}\approx 95.91\%,
+\]</div>
+<div class="arithmatex">\[
+\bar L_{X,\text{Shannon}}=3.14,\qquad
+\eta_{X,\text{Shannon}}\approx 83.08\%,
+\]</div>
+<div class="arithmatex">\[
+\bar L_{X,\text{Fano}}=2.74,\qquad
+\eta_{X,\text{Fano}}\approx 95.21\%.
+\]</div>
+<h4 id="y">信源 Y 的三种编码</h4>
+<table>
+<thead>
+<tr>
+<th>消息</th>
+<th><span class="arithmatex">\(P(y_i)\)</span></th>
+<th>霍夫曼码（码长）</th>
+<th>香农码（码长）</th>
+<th>费诺码（码长）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(y_1\)</span></td>
+<td>0.49</td>
+<td><code>0</code>（1）</td>
+<td><code>00</code>（2）</td>
+<td><code>0</code>（1）</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(y_2\)</span></td>
+<td>0.14</td>
+<td><code>101</code>（3）</td>
+<td><code>011</code>（3）</td>
+<td><code>100</code>（3）</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(y_3\)</span></td>
+<td>0.14</td>
+<td><code>110</code>（3）</td>
+<td><code>101</code>（3）</td>
+<td><code>101</code>（3）</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(y_4\)</span></td>
+<td>0.07</td>
+<td><code>1110</code>（4）</td>
+<td><code>1100</code>（4）</td>
+<td><code>1100</code>（4）</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(y_5\)</span></td>
+<td>0.07</td>
+<td><code>1111</code>（4）</td>
+<td><code>1101</code>（4）</td>
+<td><code>1101</code>（4）</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(y_6\)</span></td>
+<td>0.04</td>
+<td><code>1000</code>（4）</td>
+<td><code>11101</code>（5）</td>
+<td><code>1110</code>（4）</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(y_7\)</span></td>
+<td>0.02</td>
+<td><code>100111</code>（6）</td>
+<td><code>111100</code>（6）</td>
+<td><code>11110</code>（5）</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(y_8\)</span></td>
+<td>0.02</td>
+<td><code>10010</code>（5）</td>
+<td><code>111110</code>（6）</td>
+<td><code>111110</code>（6）</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(y_9\)</span></td>
+<td>0.01</td>
+<td><code>100110</code>（6）</td>
+<td><code>1111110</code>（7）</td>
+<td><code>111111</code>（6）</td>
+</tr>
+</tbody>
+</table>
+<p>其中霍夫曼编码的一种合并顺序为</p>
+<div class="arithmatex">\[
+0.01+0.02=0.03,\quad 0.02+0.03=0.05,\quad 0.04+0.05=0.09,
+$$
+$$
+0.07+0.07=0.14,\quad 0.14+0.09=0.23,\quad 0.14+0.14=0.28,
+$$
+$$
+0.23+0.28=0.51,\quad 0.49+0.51=1.
+\]</div>
+<p>平均码长与编码效率为</p>
+<div class="arithmatex">\[
+\bar L_{Y,\text{Huffman}}=2.33,\qquad
+\eta_{Y,\text{Huffman}}\approx 99.29\%,
+\]</div>
+<div class="arithmatex">\[
+\bar L_{Y,\text{Shannon}}=2.89,\qquad
+\eta_{Y,\text{Shannon}}\approx 80.05\%,
+\]</div>
+<div class="arithmatex">\[
+\bar L_{Y,\text{Fano}}=2.33,\qquad
+\eta_{Y,\text{Fano}}\approx 99.29\%.
+\]</div>
+<blockquote>
+<p>说明：霍夫曼码和费诺码在概率相等或分支选择不同时，具体码字可能不唯一，但平均码长和编码效率不变。</p>
+</blockquote>
+<h4 id="_2">三种编码方法的比较</h4>
+<p>| 信源 | 熵（bit/符号） | 霍夫曼 | 香农 | 费诺 |
+|---|---|---|---|---|---|
+| <span class="arithmatex">\(X\)</span> | 2.6087 | <span class="arithmatex">\(\bar L=2.72\)</span>，<span class="arithmatex">\(\eta=95.91\%\)</span> | <span class="arithmatex">\(\bar L=3.14\)</span>，<span class="arithmatex">\(\eta=83.08\%\)</span> | <span class="arithmatex">\(\bar L=2.74\)</span>，<span class="arithmatex">\(\eta=95.21\%\)</span> |
+| <span class="arithmatex">\(Y\)</span> | 2.3136 | <span class="arithmatex">\(\bar L=2.33\)</span>，<span class="arithmatex">\(\eta=99.29\%\)</span> | <span class="arithmatex">\(\bar L=2.89\)</span>，<span class="arithmatex">\(\eta=80.05\%\)</span> | <span class="arithmatex">\(\bar L=2.33\)</span>，<span class="arithmatex">\(\eta=99.29\%\)</span> |</p>
+<ul>
+<li><strong>霍夫曼编码</strong>：对给定信源是最佳前缀码（平均码长最小），但需要事先知道完整的概率分布，且编码结果依赖于概率排序；码长随概率变化，稀有小概率符号的码字可能很长。对 <span class="arithmatex">\(X\)</span>、<span class="arithmatex">\(Y\)</span> 分别达到 <span class="arithmatex">\(95.91\%\)</span> 和 <span class="arithmatex">\(99.29\%\)</span> 的效率。</li>
+<li><strong>香农编码</strong>：取 <span class="arithmatex">\(l_i=\lceil-\log_2 p_i\rceil\)</span>，再用累加概率的二进制展开得到码字，方法简单、有理论保证，但每个码字的长度都向上取整，冗余最多接近 1 bit/符号；本例中效率明显低于另外两种（约 <span class="arithmatex">\(80\%\)</span>–<span class="arithmatex">\(83\%\)</span>）。</li>
+<li><strong>费诺编码</strong>：按概率近似等分递归分组，方法直观，也是前缀码；通常接近霍夫曼码，但不保证最优。对 <span class="arithmatex">\(X\)</span> 略差于霍夫曼（2.74 对 2.72），对 <span class="arithmatex">\(Y\)</span> 与霍夫曼相同（2.33）。</li>
+<li><strong>从两个信源比较</strong>：<span class="arithmatex">\(X\)</span> 的分布较均匀（熵 2.6087，7 个符号），<span class="arithmatex">\(Y\)</span> 的分布更集中（<span class="arithmatex">\(y_1=0.49\)</span>，虽有 9 个符号但熵只有 2.3136）。霍夫曼和费诺在两种分布下都能把冗余控制得很小；香农编码由于逐码字长度取整，在 <span class="arithmatex">\(Y\)</span> 上损失更明显（<span class="arithmatex">\(y_1\)</span> 的概率接近 0.5 却必须用 2 位码字）。因此，编码效率不仅取决于符号个数，更取决于概率分布的形状和编码方法对概率的利用程度。</li>
+</ul>
 <p><a href="../../coding-theory/ch05-source-coding/">返回第5章笔记</a></p>
 
 

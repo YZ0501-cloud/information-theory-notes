@@ -792,6 +792,45 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        参考答案
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="参考答案">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#43_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#47_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.7
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1195,6 +1234,45 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        参考答案
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="参考答案">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#43_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#47_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.7
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1232,6 +1310,61 @@ bx^2, &amp; 0&lt;x&lt;a,\\
 <li>若信道上的信号与噪声的平均功率之比降至 <span class="arithmatex">\(5\)</span>，要达到相同的信道容量，信道通频带应该多大？</li>
 <li>若信道通频带减少为 <span class="arithmatex">\(0.5\ \text{MHz}\)</span>，要保持相同的信道容量，信道上的信号与噪声的平均功率比值应等于多大？</li>
 </ol>
+<h2 id="_1">参考答案</h2>
+<h3 id="43_1">4.3</h3>
+<p>由归一化条件</p>
+<div class="arithmatex">\[
+\int_0^a bx^2\,dx=\frac{ba^3}{3}=1
+\quad\Longrightarrow\quad
+b=\frac{3}{a^3}.
+\]</div>
+<p>于是</p>
+<div class="arithmatex">\[
+\begin{aligned}
+h(X)&amp;=-\int_0^a bx^2\log_2(bx^2)\,dx\\
+&amp;=\log_2 a-\log_2 3+\frac{2}{3\ln 2}\\
+&amp;\approx \log_2 a-0.6232\ \text{bit}.
+\end{aligned}
+\]</div>
+<p>若用自然对数表示，则为 <span class="arithmatex">\(h(X)=\ln a-\ln 3+\frac23\approx\ln a-0.4319\)</span> nat。</p>
+<p>由微分熵的平移不变性，</p>
+<div class="arithmatex">\[
+h(Y_1)=h(X+K)=h(X).
+\]</div>
+<p>由尺度变换性质 <span class="arithmatex">\(h(aX)=h(X)+\log_2|a|\)</span>，</p>
+<div class="arithmatex">\[
+h(Y_2)=h(2X)=h(X)+\log_2 2=h(X)+1\ \text{bit}.
+\]</div>
+<h3 id="47_1">4.7</h3>
+<p>连续信道的香农公式为 <span class="arithmatex">\(C=B\log_2(1+S/N)\)</span>。</p>
+<ol>
+<li>当 <span class="arithmatex">\(B=1\)</span> MHz、<span class="arithmatex">\(S/N=10\)</span> 时，</li>
+</ol>
+<p>$$
+   C=10^6\log_2(1+10)\approx 3.4594\times10^6\ \text{bit/s}\approx 3.459\ \text{Mbit/s}.
+   $$</p>
+<ol>
+<li>当 <span class="arithmatex">\(S/N=5\)</span> 时，要达到同样的容量：</li>
+</ol>
+<p>$$
+   B'=\frac{C}{\log_2(1+5)}
+   =\frac{10^6\log_2 11}{\log_2 6}
+   \approx 1.3383\times10^6\ \text{Hz}\approx 1.338\ \text{MHz}.
+   $$</p>
+<ol>
+<li>当 <span class="arithmatex">\(B''=0.5\)</span> MHz 时，设所需信噪比为 <span class="arithmatex">\((S/N)''\)</span>：</li>
+</ol>
+<p>$$
+   0.5\times10^6\log_2!\left(1+\left(\frac SN\right)''\right)=C
+   =10^6\log_2 11,
+   $$</p>
+<p>$$
+   \log_2!\left(1+\left(\frac SN\right)''\right)=2\log_2 11=\log_2 121,
+   $$</p>
+<p>所以</p>
+<p>$$
+   \left(\frac SN\right)''=121-1=120.
+   $$</p>
 <p><a href="../../information-theory/ch04-waveform/">返回第4章笔记</a></p>
 
 

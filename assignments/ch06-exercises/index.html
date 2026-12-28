@@ -848,6 +848,45 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        参考答案
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="参考答案">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#64_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#65_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1195,6 +1234,45 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        参考答案
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="参考答案">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#64_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#65_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1224,6 +1302,39 @@
 <p>求该码的最小距离。</p>
 <h2 id="65">6.5</h2>
 <p>题 6.4 给出的码若用于检错，能检出几位错码？若用于纠错，能纠正几位错？若用于纠检结合方式，其纠、检错能力如何？</p>
+<h2 id="_1">参考答案</h2>
+<h3 id="64_1">6.4</h3>
+<p>这 8 个码字构成一个线性码：取</p>
+<div class="arithmatex">\[
+g_1=(001110),\quad g_2=(010101),\quad g_3=(100011),
+\]</div>
+<p>它们的 8 个线性组合恰好就是题中给出的 8 个码字（其中 <span class="arithmatex">\(g_1\oplus g_2=(011011)\)</span>，<span class="arithmatex">\(g_1\oplus g_3=(101101)\)</span>，<span class="arithmatex">\(g_2\oplus g_3=(110110)\)</span>，<span class="arithmatex">\(g_1\oplus g_2\oplus g_3=(111000)\)</span>）。</p>
+<p>线性码的最小距离等于非零码字的最小重量。7 个非零码字的重量分别为</p>
+<div class="arithmatex">\[
+w(g_1)=3,\ w(g_2)=3,\ w(g_3)=3,\ w(g_1\oplus g_2)=4,
+$$
+$$
+w(g_1\oplus g_3)=4,\ w(g_2\oplus g_3)=4,\ w(g_1\oplus g_2\oplus g_3)=3.
+\]</div>
+<p>因此最小重量为 3，即</p>
+<div class="arithmatex">\[
+d_{\min}=3.
+\]</div>
+<h3 id="65_1">6.5</h3>
+<p>由 <span class="arithmatex">\(d_{\min}=3\)</span>：</p>
+<ol>
+<li><strong>用于检错</strong>：能保证检出至多 <span class="arithmatex">\(d_{\min}-1=2\)</span> 位错码，即最多可检出 2 位错。</li>
+<li><strong>用于纠错</strong>：能保证纠正至多
+   $$
+   t=\left\lfloor\frac{d_{\min}-1}{2}\right\rfloor=\left\lfloor\frac{3-1}{2}\right\rfloor=1
+   $$
+   位错码。</li>
+<li><strong>用于纠检结合</strong>：若要求纠正 <span class="arithmatex">\(t\)</span> 位错同时检测 <span class="arithmatex">\(e\)</span> 位错（<span class="arithmatex">\(e\ge t\)</span>），需要
+   $$
+   t+e+1\le d_{\min}=3.
+   $$
+   因此最多只能做到 <strong>纠正 1 位错并同时检测 1 位错</strong>，或者<strong>只检错 2 位</strong>；不能同时纠正 1 位并检测 2 位错误（因为 <span class="arithmatex">\(1+2+1=4&gt;3\)</span>）。</li>
+</ol>
 <p><a href="../../coding-theory/ch06-channel-coding-basics/">返回第6章笔记</a></p>
 
 
