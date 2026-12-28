@@ -1237,10 +1237,16 @@
 <h1 id="_1">二元对称信道：互信息与信道容量</h1>
 <h2 id="_2">原理</h2>
 <p>二元对称信道（BSC）以概率 <span class="arithmatex">\(p\)</span> 把发送比特翻转。设输入分布 <span class="arithmatex">\(P(X=0)=q\)</span>，输出分布为</p>
-<div class="arithmatex">\[P(Y=1)=q(1-p)+(1-q)p,\]</div>
+<div class="arithmatex">\[
+P(Y=1)=q(1-p)+(1-q)p,
+\]</div>
 <p>于是</p>
-<div class="arithmatex">\[H(Y\mid X)=h_2(p),\qquad H(Y)=h_2\bigl(P(Y=1)\bigr),\]</div>
-<div class="arithmatex">\[I(X;Y)=H(Y)-H(Y\mid X),\qquad C=1-h_2(p).\]</div>
+<div class="arithmatex">\[
+H(Y\mid X)=h_2(p),\qquad H(Y)=h_2\bigl(P(Y=1)\bigr),
+\]</div>
+<div class="arithmatex">\[
+I(X;Y)=H(Y)-H(Y\mid X),\qquad C=1-h_2(p).
+\]</div>
 <p>互信息在 <span class="arithmatex">\(q=\tfrac12\)</span> 时达到信道容量。</p>
 <h2 id="_3">在线实验</h2>
 <iframe src="../../demos/bsc/index.html"

@@ -1237,15 +1237,21 @@
 <h1 id="74">汉明码 (7,4)：编码与一位纠错</h1>
 <h2 id="_1">原理</h2>
 <p>汉明码 (7,4) 用 3 个校验位保护 4 个信息位，码长 <span class="arithmatex">\(n=7\)</span>。取信息位 <span class="arithmatex">\(d_1,d_2,d_3,d_4\)</span>，系统码字为</p>
-<div class="arithmatex">\[(c_1,c_2,c_3,c_4,c_5,c_6,c_7)=(p_1,p_2,d_1,p_4,d_2,d_3,d_4),\]</div>
+<div class="arithmatex">\[
+(c_1,c_2,c_3,c_4,c_5,c_6,c_7)=(p_1,p_2,d_1,p_4,d_2,d_3,d_4),
+\]</div>
 <p>其中</p>
-<div class="arithmatex">\[p_1=d_1\oplus d_2\oplus d_4,\quad
+<div class="arithmatex">\[
+p_1=d_1\oplus d_2\oplus d_4,\quad
 p_2=d_1\oplus d_3\oplus d_4,\quad
-p_4=d_2\oplus d_3\oplus d_4.\]</div>
+p_4=d_2\oplus d_3\oplus d_4.
+\]</div>
 <p>接收端计算伴随式</p>
-<div class="arithmatex">\[s_1=c_1\oplus c_3\oplus c_5\oplus c_7,\quad
+<div class="arithmatex">\[
+s_1=c_1\oplus c_3\oplus c_5\oplus c_7,\quad
 s_2=c_2\oplus c_3\oplus c_6\oplus c_7,\quad
-s_4=c_4\oplus c_5\oplus c_6\oplus c_7,\]</div>
+s_4=c_4\oplus c_5\oplus c_6\oplus c_7,
+\]</div>
 <p>错误位置 <span class="arithmatex">\(J=s_1+2s_2+4s_4\)</span>。<span class="arithmatex">\(J=0\)</span> 表示无错；<span class="arithmatex">\(J\ne 0\)</span> 时翻转第 <span class="arithmatex">\(J\)</span> 位即可纠正一位错。</p>
 <h2 id="_2">在线实验</h2>
 <iframe src="../../demos/hamming/index.html"

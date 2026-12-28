@@ -1237,9 +1237,11 @@
 <h1 id="_1">霍夫曼编码：码长、平均码长与效率</h1>
 <h2 id="_2">原理</h2>
 <p>给定离散信源概率 <span class="arithmatex">\(p_1,p_2,\dots,p_m\)</span>，霍夫曼编码每次合并两个最小概率，自底向上构造最优前缀码。信源熵、平均码长与编码效率分别为</p>
-<div class="arithmatex">\[H(X)=-\sum_{i=1}^{m}p_i\log_2 p_i,\qquad
+<div class="arithmatex">\[
+H(X)=-\sum_{i=1}^{m}p_i\log_2 p_i,\qquad
 \bar L=\sum_{i=1}^{m}p_i l_i,\qquad
-\eta=\frac{H(X)}{\bar L}.\]</div>
+\eta=\frac{H(X)}{\bar L}.
+\]</div>
 <h2 id="_3">在线实验</h2>
 <iframe src="../../demos/huffman/index.html"
   title="霍夫曼编码在线实验" loading="lazy"

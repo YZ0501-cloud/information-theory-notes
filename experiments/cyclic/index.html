@@ -1235,10 +1235,14 @@
 <h1 id="_1">循环码：系统编码与检错</h1>
 <h2 id="_2">原理</h2>
 <p>设生成多项式 <span class="arithmatex">\(g(x)\)</span> 的次数为 <span class="arithmatex">\(r\)</span>，信息多项式为 <span class="arithmatex">\(m(x)\)</span>。系统循环码的码多项式为</p>
-<div class="arithmatex">\[c(x)=x^r m(x)+R(x),\qquad
-R(x)=\bigl[x^r m(x)\bigr]\bmod g(x).\]</div>
+<div class="arithmatex">\[
+c(x)=x^r m(x)+R(x),\qquad
+R(x)=\bigl[x^r m(x)\bigr]\bmod g(x).
+\]</div>
 <p>也就是在信息位后补 <span class="arithmatex">\(r\)</span> 个 0，对 <span class="arithmatex">\(g(x)\)</span> 做模 2 除法，用余式替换这 <span class="arithmatex">\(r\)</span> 个 0。接收端计算</p>
-<div class="arithmatex">\[S(x)=r(x)\bmod g(x).\]</div>
+<div class="arithmatex">\[
+S(x)=r(x)\bmod g(x).
+\]</div>
 <p>若 <span class="arithmatex">\(S(x)=0\)</span>，未检出错误；若 <span class="arithmatex">\(S(x)\ne 0\)</span>，检测到错误。生成多项式含常数项 1 时，循环码可以检测所有一位错误。</p>
 <h2 id="_3">在线实验</h2>
 <iframe src="../../demos/cyclic/index.html"
