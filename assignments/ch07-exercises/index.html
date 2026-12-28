@@ -1370,8 +1370,8 @@ H_0=\begin{bmatrix}
 <h2 id="_1">参考答案</h2>
 <h3 id="71_1">7.1</h3>
 <ol>
-<li>设信息序列为 <span class="arithmatex">\(u=(u_1u_2u_3u_4)\)</span>，码字为 <span class="arithmatex">\(c=uG_0\)</span>。遍历 16 个信息序列得到全部码字：</li>
-</ol>
+<li>
+<p>设信息序列为 <span class="arithmatex">\(u=(u_1u_2u_3u_4)\)</span>，码字为 <span class="arithmatex">\(c=uG_0\)</span>。遍历 16 个信息序列得到全部码字：</p>
 <table>
 <thead>
 <tr>
@@ -1433,26 +1433,28 @@ H_0=\begin{bmatrix}
 </tbody>
 </table>
 <p>例如信息 <span class="arithmatex">\(0001\)</span> 对应 <span class="arithmatex">\(G_0\)</span> 的第 4 行，码字为 <span class="arithmatex">\(0001110\)</span>；信息 <span class="arithmatex">\(1111\)</span> 对应四行之和，为 <span class="arithmatex">\(1111111\)</span>。</p>
-<ol>
-<li>生成矩阵已为系统形式 <span class="arithmatex">\(G_0=[I_4\mid P]\)</span>，其中</li>
-</ol>
-<p>$$
-   P=\begin{bmatrix}
-   1&amp;1&amp;1\
-   1&amp;0&amp;1\
-   0&amp;1&amp;1\
-   1&amp;1&amp;0
-   \end{bmatrix}.
-   $$</p>
+</li>
+<li>
+<p>生成矩阵已为系统形式 <span class="arithmatex">\(G_0=[I_4\mid P]\)</span>，其中</p>
+<div class="arithmatex">\[
+P=\begin{bmatrix}
+1&amp;1&amp;1\\
+1&amp;0&amp;1\\
+0&amp;1&amp;1\\
+1&amp;1&amp;0
+\end{bmatrix}.
+\]</div>
 <p>因此一致校验矩阵为 <span class="arithmatex">\(H_0=[P^T\mid I_3]\)</span>：</p>
-<p>$$
-   H_0=\begin{bmatrix}
-   1&amp;1&amp;0&amp;1&amp;1&amp;0&amp;0\
-   1&amp;0&amp;1&amp;1&amp;0&amp;1&amp;0\
-   1&amp;1&amp;1&amp;0&amp;0&amp;0&amp;1
-   \end{bmatrix}.
-   $$</p>
+<div class="arithmatex">\[
+H_0=\begin{bmatrix}
+1&amp;1&amp;0&amp;1&amp;1&amp;0&amp;0\\
+1&amp;0&amp;1&amp;1&amp;0&amp;1&amp;0\\
+1&amp;1&amp;1&amp;0&amp;0&amp;0&amp;1
+\end{bmatrix}.
+\]</div>
 <p>可验证 <span class="arithmatex">\(G_0H_0^T=0\)</span>。<span class="arithmatex">\(H_0\)</span> 的 7 列恰好是 7 个非零的三维二进制列向量，且互不相同，所以该码的最小距离为 <span class="arithmatex">\(d_{\min}=3\)</span>。</p>
+</li>
+</ol>
 <h3 id="72_1">7.2</h3>
 <p>这是一个 <span class="arithmatex">\((7,4,3)\)</span> 汉明码，共有 <span class="arithmatex">\(2^{7-4}=8\)</span> 个陪集。利用伴随式 <span class="arithmatex">\(s=rH_0^T\)</span> 选取各陪集的陪集首（重量最小的错误图样）：</p>
 <table>
@@ -1510,42 +1512,31 @@ H_0=\begin{bmatrix}
 </code></pre></div>
 <p><strong>译码方法</strong>：收到 <span class="arithmatex">\(r\)</span> 后计算伴随式 <span class="arithmatex">\(s=rH_0^T\)</span>，在表中找到对应的陪集首 <span class="arithmatex">\(e\)</span>，则译码结果为 <span class="arithmatex">\(r+e\)</span>（即纠正相应的错误位）。</p>
 <h3 id="73_1">7.3</h3>
-<ol>
-<li>
-<p>伴随式 <span class="arithmatex">\(S=RH_0^T\)</span>（模 2 运算）：</p>
-</li>
-<li>
-<p>对 <span class="arithmatex">\(R_1=(110110)\)</span>：</p>
-<p>$$
- S_1=R_1H_0^T=(1,1,1).
- $$</p>
-</li>
-<li>
+<p><strong>（1）</strong> 伴随式 <span class="arithmatex">\(S=RH_0^T\)</span>（模 2 运算）。对 <span class="arithmatex">\(R_1=(110110)\)</span>：</p>
+<div class="arithmatex">\[
+S_1=R_1H_0^T=(1,1,1).
+\]</div>
 <p>对 <span class="arithmatex">\(R_2=(010100)\)</span>：</p>
-<p>$$
- S_2=R_2H_0^T=(0,1,0).
- $$</p>
-</li>
-</ol>
+<div class="arithmatex">\[
+S_2=R_2H_0^T=(0,1,0).
+\]</div>
 <p>即 <span class="arithmatex">\(R_1\)</span> 的伴随式为 <span class="arithmatex">\(111\)</span>，<span class="arithmatex">\(R_2\)</span> 的伴随式为 <span class="arithmatex">\(010\)</span>。</p>
-<ol>
-<li><span class="arithmatex">\(H_0\)</span> 的 6 个列向量为</li>
-</ol>
-<p>$$
-   h_1=(111)^T,\ h_2=(110)^T,\ h_3=(101)^T,\ h_4=(100)^T,\ h_5=(010)^T,\ h_6=(001)^T.
-   $$</p>
+<p><strong>（2）</strong> <span class="arithmatex">\(H_0\)</span> 的 6 个列向量为</p>
+<div class="arithmatex">\[
+h_1=(111)^T,\ h_2=(110)^T,\ h_3=(101)^T,\ h_4=(100)^T,\ h_5=(010)^T,\ h_6=(001)^T.
+\]</div>
 <p>它们都不是零向量且互不相同，因此不存在重量为 1 或 2 的码字；又因为</p>
-<p>$$
-   h_1+h_2+h_6=(111)+(110)+(001)=000,
-   $$</p>
+<div class="arithmatex">\[
+h_1+h_2+h_6=(111)+(110)+(001)=000,
+\]</div>
 <p>所以存在重量为 3 的码字（如 <span class="arithmatex">\(110001\)</span>）。因此该码的最小距离为</p>
-<p>$$
-   d_{\min}=3,
-   $$</p>
+<div class="arithmatex">\[
+d_{\min}=3,
+\]</div>
 <p>纠错能力为</p>
-<p>$$
-   t=\left\lfloor\frac{d_{\min}-1}{2}\right\rfloor=1,
-   $$</p>
+<div class="arithmatex">\[
+t=\left\lfloor\frac{d_{\min}-1}{2}\right\rfloor=1,
+\]</div>
 <p>即能纠正 1 位错误，同时可检测 2 位错误。</p>
 <p><a href="../../coding-theory/ch07-linear-block-codes/">返回第7章笔记</a></p>
 

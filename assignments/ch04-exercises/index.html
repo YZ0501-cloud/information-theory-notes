@@ -1338,33 +1338,35 @@ h(Y_2)=h(2X)=h(X)+\log_2 2=h(X)+1\ \text{bit}.
 <h3 id="47_1">4.7</h3>
 <p>连续信道的香农公式为 <span class="arithmatex">\(C=B\log_2(1+S/N)\)</span>。</p>
 <ol>
-<li>当 <span class="arithmatex">\(B=1\)</span> MHz、<span class="arithmatex">\(S/N=10\)</span> 时，</li>
-</ol>
-<p>$$
-   C=10^6\log_2(1+10)\approx 3.4594\times10^6\ \text{bit/s}\approx 3.459\ \text{Mbit/s}.
-   $$</p>
-<ol>
-<li>当 <span class="arithmatex">\(S/N=5\)</span> 时，要达到同样的容量：</li>
-</ol>
-<p>$$
-   B'=\frac{C}{\log_2(1+5)}
-   =\frac{10^6\log_2 11}{\log_2 6}
-   \approx 1.3383\times10^6\ \text{Hz}\approx 1.338\ \text{MHz}.
-   $$</p>
-<ol>
-<li>当 <span class="arithmatex">\(B''=0.5\)</span> MHz 时，设所需信噪比为 <span class="arithmatex">\((S/N)''\)</span>：</li>
-</ol>
-<p>$$
-   0.5\times10^6\log_2!\left(1+\left(\frac SN\right)''\right)=C
-   =10^6\log_2 11,
-   $$</p>
-<p>$$
-   \log_2!\left(1+\left(\frac SN\right)''\right)=2\log_2 11=\log_2 121,
-   $$</p>
+<li>
+<p>当 <span class="arithmatex">\(B=1\)</span> MHz、<span class="arithmatex">\(S/N=10\)</span> 时，</p>
+<div class="arithmatex">\[
+C=10^6\log_2(1+10)\approx 3.4594\times10^6\ \text{bit/s}\approx 3.459\ \text{Mbit/s}.
+\]</div>
+</li>
+<li>
+<p>当 <span class="arithmatex">\(S/N=5\)</span> 时，要达到同样的容量：</p>
+<div class="arithmatex">\[
+B'=\frac{C}{\log_2(1+5)}
+=\frac{10^6\log_2 11}{\log_2 6}
+\approx 1.3383\times10^6\ \text{Hz}\approx 1.338\ \text{MHz}.
+\]</div>
+</li>
+<li>
+<p>当 <span class="arithmatex">\(B''=0.5\)</span> MHz 时，设所需信噪比为 <span class="arithmatex">\((S/N)''\)</span>：</p>
+<div class="arithmatex">\[
+0.5\times10^6\log_2\!\left(1+\left(\frac SN\right)''\right)=C
+=10^6\log_2 11,
+\]</div>
+<div class="arithmatex">\[
+\log_2\!\left(1+\left(\frac SN\right)''\right)=2\log_2 11=\log_2 121,
+\]</div>
 <p>所以</p>
-<p>$$
-   \left(\frac SN\right)''=121-1=120.
-   $$</p>
+<div class="arithmatex">\[
+\left(\frac SN\right)''=121-1=120.
+\]</div>
+</li>
+</ol>
 <p><a href="../../information-theory/ch04-waveform/">返回第4章笔记</a></p>
 
 

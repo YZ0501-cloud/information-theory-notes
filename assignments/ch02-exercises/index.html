@@ -1384,16 +1384,20 @@
 <h2 id="_1">参考答案</h2>
 <h3 id="21_1">2.1</h3>
 <p>同时掷两枚骰子共有 <span class="arithmatex">\(6\times 6=36\)</span> 个等可能结果。</p>
-<ol>
-<li>“3 和 5 同时发生”包含 <span class="arithmatex">\((3,5)\)</span>、<span class="arithmatex">\((5,3)\)</span> 两种结果，概率为
-   $<span class="arithmatex">\(p=\frac{2}{36}=\frac{1}{18},\)</span>$
-   自信息量为 <span class="arithmatex">\(I=-\log_2\frac{1}{18}=\log_2 18\approx 4.170\)</span> bit。</li>
-<li>“两个 1 同时发生”只有 <span class="arithmatex">\((1,1)\)</span> 一种结果：
-   $<span class="arithmatex">\(I=-\log_2\frac{1}{36}=\log_2 36\approx 5.170\ \text{bit}.\)</span>$</li>
-<li>“两个点数中至少有一个是 1”共有 <span class="arithmatex">\(36-5\times 5=11\)</span> 种结果，概率为
-   $<span class="arithmatex">\(p=\frac{11}{36},\)</span>$
-   自信息量为 <span class="arithmatex">\(I=-\log_2\frac{11}{36}=\log_2\frac{36}{11}\approx 1.710\)</span> bit。</li>
-</ol>
+<p><strong>（1）</strong> “3 和 5 同时发生”包含 <span class="arithmatex">\((3,5)\)</span>、<span class="arithmatex">\((5,3)\)</span> 两种结果，概率为</p>
+<div class="arithmatex">\[
+p=\frac{2}{36}=\frac{1}{18},
+\]</div>
+<p>自信息量为 <span class="arithmatex">\(I=-\log_2\frac{1}{18}=\log_2 18\approx 4.170\)</span> bit。</p>
+<p><strong>（2）</strong> “两个 1 同时发生”只有 <span class="arithmatex">\((1,1)\)</span> 一种结果：</p>
+<div class="arithmatex">\[
+I=-\log_2\frac{1}{36}=\log_2 36\approx 5.170\ \text{bit}.
+\]</div>
+<p><strong>（3）</strong> “两个点数中至少有一个是 1”共有 <span class="arithmatex">\(36-5\times 5=11\)</span> 种结果，概率为</p>
+<div class="arithmatex">\[
+p=\frac{11}{36},
+\]</div>
+<p>自信息量为 <span class="arithmatex">\(I=-\log_2\frac{11}{36}=\log_2\frac{36}{11}\approx 1.710\)</span> bit。</p>
 <h3 id="22_1">2.2</h3>
 <p>设 <span class="arithmatex">\(A\)</span> 表示“女孩是大学生”，<span class="arithmatex">\(B\)</span> 表示“女孩身高 1.6 米以上”。由题意</p>
 <div class="arithmatex">\[

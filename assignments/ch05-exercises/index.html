@@ -1580,38 +1580,44 @@ H(X)\le \bar L &lt; H(X)+\varepsilon,
 </ul>
 <h3 id="53_1">5.3</h3>
 <p>设六个消息的概率分别为 <span class="arithmatex">\(p(a_1)=1/2\)</span>，<span class="arithmatex">\(p(a_2)=1/4\)</span>，<span class="arithmatex">\(p(a_3)=\cdots=p(a_6)=1/16\)</span>。</p>
-<ol>
-<li>
-<p><strong>唯一可译性判断</strong></p>
+<p><strong>（1）唯一可译性判断</strong></p>
 <ul>
 <li>码 A：所有码字等长为 3，唯一可译（且是前缀码）。</li>
 <li>码 B：不是前缀码（<span class="arithmatex">\(0\)</span> 是 <span class="arithmatex">\(01\)</span> 的前缀），但它是唯一可译码。因为每个码字都从 <span class="arithmatex">\(0\)</span> 开始、后面跟若干个 <span class="arithmatex">\(1\)</span>，解码时每个 <span class="arithmatex">\(0\)</span> 表示一个新码字的开始，其后连续的 <span class="arithmatex">\(1\)</span> 的个数唯一确定码字长度。</li>
 <li>码 C：前缀码，唯一可译。</li>
-<li>码 D：不是唯一可译码。例如
-  $<span class="arithmatex">\(a_2a_3=10\,110=10110=1011\,0=a_5a_1,\)</span>$
-  同一串有两种分解。</li>
-<li>码 E：前缀码，唯一可译。</li>
-<li>码 F：不是唯一可译码。例如
-  $<span class="arithmatex">\(a_1a_4=0\,110=0110=011\,0=a_6a_1.\)</span>$</li>
+<li>码 D：不是唯一可译码。例如</li>
 </ul>
+<div class="arithmatex">\[
+a_2a_3=10\,110=10110=1011\,0=a_5a_1,
+\]</div>
+<p>同一串有两种分解。</p>
+<ul>
+<li>码 E：前缀码，唯一可译。</li>
+<li>码 F：不是唯一可译码。例如</li>
+</ul>
+<div class="arithmatex">\[
+a_1a_4=0\,110=0110=011\,0=a_6a_1.
+\]</div>
 <p>所以唯一可译码为 <strong>A、B、C、E</strong>。</p>
-</li>
-<li>
-<p><strong>平均码长</strong></p>
+<p><strong>（2）平均码长</strong></p>
 <div class="arithmatex">\[
 \bar L=\sum_{i=1}^{6}p(a_i)l_i.
 \]</div>
 <ul>
 <li>码 A：<span class="arithmatex">\(l_i=3\)</span>，<span class="arithmatex">\(\bar L_A=3\)</span>。</li>
-<li>码 B：码长为 <span class="arithmatex">\(1,2,3,4,5,6\)</span>，
-  $<span class="arithmatex">\(\bar L_B=\frac12\cdot1+\frac14\cdot2+\frac1{16}(3+4+5+6)=\frac{34}{16}=2.125.\)</span>$</li>
-<li>码 C：码长为 <span class="arithmatex">\(1,2,3,4,5,6\)</span>，<span class="arithmatex">\(\bar L_C=2.125\)</span>。</li>
-<li>码 E：码长为 <span class="arithmatex">\(1,2,4,4,4,4\)</span>，
-  $<span class="arithmatex">\(\bar L_E=\frac12\cdot1+\frac14\cdot2+4\cdot\frac1{16}\cdot4=2.\)</span>$</li>
+<li>码 B：码长为 <span class="arithmatex">\(1,2,3,4,5,6\)</span>，</li>
 </ul>
+<div class="arithmatex">\[
+\bar L_B=\frac12\cdot1+\frac14\cdot2+\frac1{16}(3+4+5+6)=\frac{34}{16}=2.125.
+\]</div>
+<ul>
+<li>码 C：码长为 <span class="arithmatex">\(1,2,3,4,5,6\)</span>，<span class="arithmatex">\(\bar L_C=2.125\)</span>。</li>
+<li>码 E：码长为 <span class="arithmatex">\(1,2,4,4,4,4\)</span>，</li>
+</ul>
+<div class="arithmatex">\[
+\bar L_E=\frac12\cdot1+\frac14\cdot2+4\cdot\frac1{16}\cdot4=2.
+\]</div>
 <p>码 D、F 不是唯一可译码，不考虑其平均码长。</p>
-</li>
-</ol>
 <h3 id="515_1">5.15</h3>
 <p>两个信源的熵分别为</p>
 <div class="arithmatex">\[
@@ -1686,8 +1692,8 @@ H(Y)=-\sum_{i=1}^{9}P(y_i)\log_2 P(y_i)\approx 2.3136\ \text{bit/符号}.
 <p>其中霍夫曼编码的一种合并顺序为</p>
 <div class="arithmatex">\[
 0.01+0.10=0.11,\quad 0.11+0.15=0.26,\quad 0.17+0.18=0.35,
-$$
-$$
+\]</div>
+<div class="arithmatex">\[
 0.19+0.20=0.39,\quad 0.26+0.35=0.61,\quad 0.39+0.61=1.
 \]</div>
 <p>平均码长与编码效率为</p>
@@ -1783,11 +1789,11 @@ $$
 <p>其中霍夫曼编码的一种合并顺序为</p>
 <div class="arithmatex">\[
 0.01+0.02=0.03,\quad 0.02+0.03=0.05,\quad 0.04+0.05=0.09,
-$$
-$$
+\]</div>
+<div class="arithmatex">\[
 0.07+0.07=0.14,\quad 0.14+0.09=0.23,\quad 0.14+0.14=0.28,
-$$
-$$
+\]</div>
+<div class="arithmatex">\[
 0.23+0.28=0.51,\quad 0.49+0.51=1.
 \]</div>
 <p>平均码长与编码效率为</p>

@@ -1312,8 +1312,8 @@ g_1=(001110),\quad g_2=(010101),\quad g_3=(100011),
 <p>线性码的最小距离等于非零码字的最小重量。7 个非零码字的重量分别为</p>
 <div class="arithmatex">\[
 w(g_1)=3,\ w(g_2)=3,\ w(g_3)=3,\ w(g_1\oplus g_2)=4,
-$$
-$$
+\]</div>
+<div class="arithmatex">\[
 w(g_1\oplus g_3)=4,\ w(g_2\oplus g_3)=4,\ w(g_1\oplus g_2\oplus g_3)=3.
 \]</div>
 <p>因此最小重量为 3，即</p>
@@ -1322,19 +1322,17 @@ d_{\min}=3.
 \]</div>
 <h3 id="65_1">6.5</h3>
 <p>由 <span class="arithmatex">\(d_{\min}=3\)</span>：</p>
-<ol>
-<li><strong>用于检错</strong>：能保证检出至多 <span class="arithmatex">\(d_{\min}-1=2\)</span> 位错码，即最多可检出 2 位错。</li>
-<li><strong>用于纠错</strong>：能保证纠正至多
-   $$
-   t=\left\lfloor\frac{d_{\min}-1}{2}\right\rfloor=\left\lfloor\frac{3-1}{2}\right\rfloor=1
-   $$
-   位错码。</li>
-<li><strong>用于纠检结合</strong>：若要求纠正 <span class="arithmatex">\(t\)</span> 位错同时检测 <span class="arithmatex">\(e\)</span> 位错（<span class="arithmatex">\(e\ge t\)</span>），需要
-   $$
-   t+e+1\le d_{\min}=3.
-   $$
-   因此最多只能做到 <strong>纠正 1 位错并同时检测 1 位错</strong>，或者<strong>只检错 2 位</strong>；不能同时纠正 1 位并检测 2 位错误（因为 <span class="arithmatex">\(1+2+1=4&gt;3\)</span>）。</li>
-</ol>
+<p><strong>（1）用于检错</strong>：能保证检出至多 <span class="arithmatex">\(d_{\min}-1=2\)</span> 位错码，即最多可检出 2 位错。</p>
+<p><strong>（2）用于纠错</strong>：能保证纠正至多</p>
+<div class="arithmatex">\[
+t=\left\lfloor\frac{d_{\min}-1}{2}\right\rfloor=\left\lfloor\frac{3-1}{2}\right\rfloor=1
+\]</div>
+<p>位错码。</p>
+<p><strong>（3）用于纠检结合</strong>：若要求纠正 <span class="arithmatex">\(t\)</span> 位错同时检测 <span class="arithmatex">\(e\)</span> 位错（<span class="arithmatex">\(e\ge t\)</span>），需要</p>
+<div class="arithmatex">\[
+t+e+1\le d_{\min}=3.
+\]</div>
+<p>因此最多只能做到 <strong>纠正 1 位错并同时检测 1 位错</strong>，或者<strong>只检错 2 位</strong>；不能同时纠正 1 位并检测 2 位错误（因为 <span class="arithmatex">\(1+2+1=4&gt;3\)</span>）。</p>
 <p><a href="../../coding-theory/ch06-channel-coding-basics/">返回第6章笔记</a></p>
 
 
